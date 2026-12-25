@@ -1,12 +1,16 @@
-# Nuvriq UEM Device Management & Health Service
+# DevicePulse
 
-A production-minded Go REST service for registering enterprise endpoints, processing concurrent heartbeats, finding inactive devices, and summarizing fleet health. PostgreSQL is the source of truth; a bounded-concurrency Go simulator creates a reproducible mixed fleet.
+**Which devices have stopped checking in?** A Go service tracks fleet health in PostgreSQL, distinguishing devices that went quiet from devices that never connected. Late heartbeats cannot move a device’s last contact time backwards.
+
+[Heartbeat query](internal/postgres/store.go) · [Fleet simulator](cmd/simulator/main.go) · [Concurrency tests](internal/device/service_test.go)
 
 ## Quick start
 
 Prerequisites: Docker with Compose, plus Go 1.25+ only if running the simulator or tests locally.
 
 ```bash
+git clone https://github.com/pankuprudhviraju1/DevicePulse.git
+cd DevicePulse
 docker compose up --build -d
 curl http://localhost:8080/healthz
 go run ./cmd/simulator --devices=100 --concurrency=20
@@ -130,3 +134,6 @@ Within the assessment scope I favored correctness and an explainable design over
 
 OpenAI Codex was used to accelerate requirement extraction, scaffolding, code review, test generation, and documentation. I manually selected the architecture and contracts, checked the inactivity and monotonic-heartbeat semantics, reviewed all generated code, ran formatting/tests/race detection/static analysis, and performed an end-to-end Docker demonstration. AI suggestions were not accepted without local verification.
 
+---
+
+[DevicePulse on GitHub](https://github.com/pankuprudhviraju1/DevicePulse) · [Prudhvi Raju Panku](https://github.com/pankuprudhviraju1) · [LinkedIn](https://www.linkedin.com/in/p-prudhvi-raju/)
